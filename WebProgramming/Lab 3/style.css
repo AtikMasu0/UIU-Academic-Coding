@@ -1,0 +1,29 @@
+.box{
+    color: rgb(6, 105, 118);
+    width: 100px;
+    background-color: rgb(110, 76, 76);
+    font-family: fantasy;
+    text-align: center;
+    border: 5px solid yellow;
+    padding: 10px;
+    margin: 10px;
+}
+
+.container{
+    display: flex;
+    flex-direction: row;
+    height: 150px;
+    border: 1px solid black;
+    overflow: hidden;
+    margin-top: 100px;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+#b2{
+    order: 3;
+    flex-grow: 10;
+    align-self: flex-start;
+}

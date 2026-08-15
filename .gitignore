@@ -1,0 +1,23 @@
+# C/C++ compiled files
+*.exe
+*.o
+*.obj
+
+# Java compiled files
+*.class
+
+# IDE/build folders
+bin/
+obj/
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# OS files
+.DS_Store
+Thumbs.db

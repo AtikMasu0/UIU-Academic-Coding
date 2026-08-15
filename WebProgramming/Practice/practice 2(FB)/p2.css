@@ -1,0 +1,83 @@
+.cotainer{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.left{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: start;
+    height: 90vh;
+    width: 500px;
+    margin-left: 15px;
+
+}
+.middle{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 40%;
+}
+.right{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 30px;
+    height: 100vh;
+    width: 30%;
+}
+.text{
+    margin-left: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+}
+#email ,#password{
+    height: 50px;
+    width: 500px;
+    border: 1px solid lightgray;
+    border-radius: 13px;
+    margin: 10px;
+}
+#login, #forgot, #create{
+    height: 40px;
+    width: 500px;
+    border: 1px solid lightgray;
+    border-radius: 20px;
+    margin: 10px;
+}
+#login{
+    background-color: #136fe7;
+    color: white;
+}
+#forgot{
+    background-color: transparent;
+    border: none;
+    margin-bottom: 40px;
+}
+#create{
+    border-color: #136fe7;
+    color: #136fe7;
+    background-color: transparent;
+}
+.left img{
+    height: 55px;
+    width: 55px;
+}
+.left p{
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: 65px;
+    font-weight: bold;
+}
+.i{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 240px;
+    height: 30px;
+    width: 50px;
+}
+

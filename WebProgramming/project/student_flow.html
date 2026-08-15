@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Campus Bites — Smart Canteen</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<style>
+  :root {
+    --green-50: #f0fdf4;
+    --green-100: #dcfce7;
+    --green-200: #bbf7d0;
+    --green-500: #22c55e;
+    --green-600: #16a34a;
+    --green-700: #15803d;
+    --green-800: #166534;
+    --green-900: #14532d;
+    --orange: #f97316;
+    --orange-light: #fff7ed;
+    --red: #ef4444;
+    --yellow: #f59e0b;
+    --bg: #f8fafb;
+    --white: #ffffff;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-700: #374151;
+    --gray-900: #111827;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05);
+    --shadow: 0 4px 16px rgba(0,0,0,0.08);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --sidebar: 240px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--gray-900);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1,h2,h3,h4,h5 { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+  .page { display: none; }
+  .page.active { display: flex; }
+
+  /* ───────── BUTTONS ───────── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 22px; border-radius: var(--radius-sm);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    border: none; transition: all .2s ease; text-decoration: none;
+  }
+  .btn-primary { background: var(--green-600); color: #fff; }
+  .btn-primary:hover { background: var(--green-700); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(22,163,74,.35); }
+  .btn-orange { background: var(--orange); color: #fff; }
+  .btn-orange:hover { background: #ea6c0a; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--green-600); border: 1.5px solid var(--green-600); }
+  .btn-outline:hover { background: var(--green-50); }
+  .btn-ghost { background: var(--gray-100); color: var(--gray-700); }
+  .btn-ghost:hover { background: var(--gray-200); }
+  .btn-lg { padding: 14px 30px; font-size: 16px; border-radius: 10px; }
+  .btn-block { width: 100%; justify-content: center; }
+  .btn-sm { padding: 7px 14px; font-size: 12px; }
+
+  /* ───────── BADGE ───────── */
+  .badge {
+    display: inline-flex; align-items: center;
+    padding: 3px 9px; border-radius: 20px;
+    font-size: 11px; font-weight: 600;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .badge-green { background: var(--green-100); color: var(--green-700); }
+  .badge-orange { background: var(--orange-light); color: var(--orange); }
+  .badge-red { background: #fef2f2; color: var(--red); }
+  .badge-gray { background: var(--gray-100); color: var(--gray-500); }
+  .badge-yellow { background: #fefce8; color: var(--yellow); }
+
+  /* ══════════════════════════════════
+     PAGE 1 — LOGIN
+  ══════════════════════════════════ */
+  #page-login {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2412 0%, #14532d 40%, #166534 70%, #1a7340 100%);
+    align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  #page-login::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2322c55e' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .login-container {
+    display: flex; align-items: stretch;
+    background: var(--white); border-radius: 24px;
+    box-shadow: var(--shadow-lg); overflow: hidden;
+    width: 920px; max-width: 96vw;
+    position: relative; z-index: 1;
+    animation: slideUp .5s ease;
+  }
+  @keyframes slideUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+
+  .login-left {
+    flex: 1; background: linear-gradient(160deg, var(--green-700), var(--green-900));
+    padding: 56px 48px; display: flex; flex-direction: column;
+    justify-content: space-between; color: white;
+    position: relative; overflow: hidden;
+  }
+  .login-left::after {
+    content: '🍽️';
+    position: absolute; bottom: -20px; right: -10px;
+    font-size: 160px; opacity: .08;
+  }
+  .login-brand { display: flex; align-items: center; gap: 12px; }
+  .login-brand-icon {
+    width: 44px; height: 44px; background: rgba(255,255,255,.15);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .login-brand h2 { font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
+  .login-brand p { font-size: 12px; opacity: .7; margin-top: 2px; }
+  .login-tagline h1 { font-size: 36px; font-weight: 800; line-height: 1.2; }
+  .login-tagline p { margin-top: 14px; font-size: 15px; opacity: .75; line-height: 1.7; }
+  .login-features { display: flex; flex-direction: column; gap: 12px; }
+  .login-feature {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; opacity: .9;
+  }
+  .login-feature-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green-400, #4ade80); flex-shrink: 0;
+  }
+
+  .login-right { flex: 1; padding: 48px 44px; display: flex; flex-direction: column; justify-content: center; }
+  .login-right h3 { font-size: 26px; font-weight: 800; color: var(--gray-900); }
+  .login-right p { font-size: 14px; color: var(--gray-500); margin-top: 4px; }
+
+  .role-tabs { display: flex; gap: 8px; margin: 28px 0 24px; }
+  .role-tab {
+    flex: 1; padding: 11px 8px; border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm); cursor: pointer;
+    text-align: center; font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px; font-weight: 600; color: var(--gray-500);
+    transition: all .2s; display: flex; align-items: center;
+    justify-content: center; gap: 6px;
+  }
+  .role-tab.active { border-color: var(--green-600); background: var(--green-50); color: var(--green-700); }
+  .role-tab:hover:not(.active) { border-color: var(--gray-300); color: var(--gray-700); }
+
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--gray-700); margin-bottom: 6px; }
+  .form-control {
+    width: 100%; padding: 11px 14px;
+    border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--gray-900);
+    background: var(--gray-50); transition: all .2s; outline: none;
+  }
+  .form-control:focus { border-color: var(--green-500); background: var(--white); box-shadow: 0 0 0 3px rgba(34,197,94,.12); }
+  .input-icon { position: relative; }
+  .input-icon i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--gray-400); font-size: 14px; }
+  .input-icon .form-control { padding-left: 38px; }
+
+  /* ══════════════════════════════════
+     MAIN APP LAYOUT (Sidebar + Content)
+  ══════════════════════════════════ */
+  .app-layout {
+    display: flex; min-height: 100vh; width: 100%;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: var(--sidebar); background: var(--white);
+    border-right: 1px solid var(--gray-100);
+    display: flex; flex-direction: column;
+    position: fixed; top: 0; left: 0; bottom: 0;
+    z-index: 100; transition: all .3s;
+  }
+  .sidebar-brand {
+    padding: 22px 20px 18px;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sidebar-brand-icon {
+    width: 36px; height: 36px; background: var(--green-600);
+    border-radius: 10px; display: flex; align-items: center;
+    justify-content: center; font-size: 18px; flex-shrink: 0;
+  }
+  .sidebar-brand-text h3 { font-size: 15px; font-weight: 800; color: var(--gray-900); }
+  .sidebar-brand-text p { font-size: 11px; color: var(--gray-400); }
+
+  .sidebar-nav { flex: 1; padding: 14px 12px; overflow-y: auto; }
+  .nav-section-label { font-size: 10px; font-weight: 700; color: var(--gray-400); text-transform: uppercase; letter-spacing: .8px; padding: 8px 8px 4px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 10px;
+    cursor: pointer; transition: all .2s;
+    font-size: 13.5px; font-weight: 500; color: var(--gray-600);
+    margin-bottom: 2px; text-decoration: none;
+  }
+  .nav-item i { width: 18px; text-align: center; font-size: 14px; }
+  .nav-item:hover { background: var(--green-50); color: var(--green-700); }
+  .nav-item.active { background: var(--green-50); color: var(--green-700); font-weight: 700; }
+  .nav-item .nav-badge {
+    margin-left: auto; background: var(--orange); color: white;
+    font-size: 10px; font-weight: 700; padding: 2px 7px;
+    border-radius: 20px; font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .sidebar-footer {
+    padding: 14px 12px; border-top: 1px solid var(--gray-100);
+  }
+  .sidebar-user {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 10px;
+  }
+  .user-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--green-100); display: flex; align-items: center;
+    justify-content: center; font-size: 15px; font-weight: 700;
+    color: var(--green-700); flex-shrink: 0;
+  }
+  .user-info h5 { font-size: 13px; font-weight: 700; color: var(--gray-900); }
+  .user-info p { font-size: 11px; color: var(--gray-400); }
+
+  /* MAIN CONTENT */
+  .main-content {
+    margin-left: var(--sidebar);
+    flex: 1; padding: 0;
+    min-height: 100vh;
+  }
+
+  /* TOPBAR */
+  .topbar {
+    background: var(--white); border-bottom: 1px solid var(--gray-100);
+    padding: 0 32px; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 50;
+  }
+  .topbar-left h2 { font-size: 20px; font-weight: 800; }
+  .topbar-left p { font-size: 13px; color: var(--gray-400); margin-top: 1px; }
+  .topbar-right { display: flex; align-items: center; gap: 12px; }
+
+  .search-bar {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--gray-50); border: 1.5px solid var(--gray-200);
+    border-radius: 10px; padding: 8px 14px; width: 260px;
+    transition: all .2s;
+  }
+  .search-bar:focus-within { border-color: var(--green-400); background: white; }
+  .search-bar i { color: var(--gray-400); font-size: 13px; }
+  .search-bar input { background: none; border: none; outline: none; font-size: 13.5px; color: var(--gray-700); width: 100%; font-family: 'DM Sans', sans-serif; }
+
+  .topbar-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    border: 1.5px solid var(--gray-200); display: flex;
+    align-items: center; justify-content: center;
+    cursor: pointer; font-size: 16px; color: var(--gray-600);
+    transition: all .2s; position: relative; background: white;
+  }
+  .topbar-icon:hover { border-color: var(--green-400); color: var(--green-600); }
+  .topbar-icon .dot {
+    position: absolute; top: 6px; right: 6px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--orange); border: 2px solid white;
+  }
+
+  .page-content { padding: 28px 32px; }
+
+  /* ══════════════════════════════════
+     PAGE 2 — HOME / DASHBOARD
+  ══════════════════════════════════ */
+  .hero-banner {
+    background: linear-gradient(135deg, var(--green-700) 0%, var(--green-600) 60%, #2dd4bf 100%);
+    border-radius: 20px; padding: 32px 36px; color: white;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 28px; overflow: hidden; position: relative;
+  }
+  .hero-banner::before {
+    content: ''; position: absolute; right: -30px; top: -40px;
+    width: 240px; height: 240px; border-radius: 50%;
+    background: rgba(255,255,255,.07);
+  }
+  .hero-banner::after {
+    content: ''; position: absolute; right: 80px; bottom: -60px;
+    width: 160px; height: 160px; border-radius: 50%;
+    background: rgba(255,255,255,.05);
+  }
+  .hero-text h2 { font-size: 26px; font-weight: 800; }
+  .hero-text p { opacity: .85; font-size: 14px; margin-top: 6px; line-height: 1.6; }
+  .hero-text .btn { margin-top: 18px; background: white; color: var(--green-700); }
+  .hero-text .btn:hover { background: var(--green-50); }
+  .hero-emoji { font-size: 80px; position: relative; z-index: 1; }
+
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .section-header h3 { font-size: 17px; font-weight: 800; color: var(--gray-900); }
+  .section-header a { font-size: 13px; font-weight: 600; color: var(--green-600); cursor: pointer; text-decoration: none; }
+
+  .categories-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+  .cat-pill {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 30px;
+    border: 1.5px solid var(--gray-200); background: white;
+    cursor: pointer; transition: all .2s;
+    font-size: 13px; font-weight: 600;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--gray-600);
+  }
+  .cat-pill .emoji { font-size: 16px; }
+  .cat-pill.active, .cat-pill:hover { border-color: var(--green-500); background: var(--green-50); color: var(--green-700); }
+
+  .food-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .food-card {
+    background: white; border-radius: 16px; overflow: hidden;
+    box-shadow: var(--shadow-sm); cursor: pointer;
+    transition: all .25s; border: 1px solid var(--gray-100);
+  }
+  .food-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .food-card-img {
+    height: 150px; display: flex; align-items: center; justify-content: center;
+    font-size: 64px; position: relative;
+  }
+  .food-card-img.bg-1 { background: linear-gradient(135deg, #fef9c3, #fef3c7); }
+  .food-card-img.bg-2 { background: linear-gradient(135deg, #fce7f3, #fecdd3); }
+  .food-card-img.bg-3 { background: linear-gradient(135deg, #dcfce7, #bbf7d0); }
+  .food-card-img.bg-4 { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+  .food-card-img.bg-5 { background: linear-gradient(135deg, #f3e8ff, #e9d5ff); }
+  .food-card-img.bg-6 { background: linear-gradient(135deg, #ffedd5, #fed7aa); }
+  .food-card-badge {
+    position: absolute; top: 10px; left: 10px;
+  }
+  .food-card-body { padding: 14px 16px; }
+  .food-card-body h4 { font-size: 14px; font-weight: 700; color: var(--gray-900); }
+  .food-card-body p { font-size: 12px; color: var(--gray-400); margin-top: 3px; }
+  .food-card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 12px;
+  }
+  .food-price { font-size: 16px; font-weight: 800; color: var(--green-700); font-family: 'Plus Jakarta Sans', sans-serif; }
+  .food-price span { font-size: 11px; font-weight: 500; color: var(--gray-400); }
+  .add-btn {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: var(--green-600); color: white; border: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 16px; transition: all .2s;
+  }
+  .add-btn:hover { background: var(--green-700); transform: scale(1.1); }
+
+  .promo-banner {
+    background: linear-gradient(135deg, #ff6b35 0%, #f59e0b 100%);
+    border-radius: 16px; padding: 20px 24px; color: white;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .promo-banner h3 { font-size: 16px; font-weight: 800; }
+  .promo-banner p { font-size: 12px; opacity: .9; margin-top: 3px; }
+  .promo-banner .btn { background: white; color: var(--orange); font-size: 12px; padding: 8px 16px; }
+
+  /* ══════════════════════════════════
+     ITEM DETAIL MODAL
+  ══════════════════════════════════ */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,.5); z-index: 999;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.active { display: flex; animation: fadeIn .2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal-box {
+    background: white; border-radius: 24px;
+    width: 540px; max-width: 96vw;
+    box-shadow: var(--shadow-lg);
+    animation: modalPop .3s ease;
+    overflow: hidden;
+  }
+  @keyframes modalPop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+
+  .modal-img {
+    height: 220px; display: flex; align-items: center;
+    justify-content: center; font-size: 100px;
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+    position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 14px; right: 14px;
+    width: 34px; height: 34px; background: rgba(0,0,0,.2);
+    border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; cursor: pointer; color: white;
+    font-size: 14px; transition: background .2s;
+  }
+  .modal-close:hover { background: rgba(0,0,0,.35); }
+  .modal-body { padding: 24px 28px; }
+  .modal-body h3 { font-size: 22px; font-weight: 800; }
+  .modal-body .modal-desc { color: var(--gray-500); font-size: 14px; margin-top: 6px; line-height: 1.6; }
+  .modal-meta { display: flex; gap: 16px; margin-top: 16px; }
+  .modal-meta-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--gray-500); }
+  .modal-meta-item i { color: var(--green-500); }
+  .qty-control {
+    display: flex; align-items: center; gap: 0;
+    border: 1.5px solid var(--gray-200); border-radius: 10px;
+    overflow: hidden;
+  }
+  .qty-btn {
+    width: 38px; height: 38px; border: none; background: var(--gray-50);
+    cursor: pointer; font-size: 16px; color: var(--gray-700);
+    transition: background .2s; display: flex; align-items: center; justify-content: center;
+  }
+  .qty-btn:hover { background: var(--green-50); color: var(--green-600); }
+  .qty-num {
+    width: 44px; text-align: center; font-size: 15px;
+    font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif;
+    border: none; outline: none; background: white;
+  }
+  .modal-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 22px; padding-top: 20px;
+    border-top: 1px solid var(--gray-100);
+  }
+  .modal-price { font-size: 24px; font-weight: 800; color: var(--green-700); font-family: 'Plus Jakarta Sans', sans-serif; }
+  .modal-price span { font-size: 13px; color: var(--gray-400); font-weight: 400; }
+
+  /* ══════════════════════════════════
+     PAGE 3 — CART
+  ══════════════════════════════════ */
+  .cart-layout { display: grid; grid-template-columns: 1fr 360px; gap: 24px; }
+  .cart-items-card, .cart-summary-card {
+    background: white; border-radius: 20px; padding: 24px;
+    box-shadow: var(--shadow-sm); border: 1px solid var(--gray-100);
+  }
+  .cart-items-card h3, .cart-summary-card h3 {
+    font-size: 17px; font-weight: 800; margin-bottom: 20px;
+    padding-bottom: 16px; border-bottom: 1px solid var(--gray-100);
+  }
+  .cart-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 0; border-bottom: 1px solid var(--gray-50);
+  }
+  .cart-item:last-child { border-bottom: none; }
+  .cart-item-emoji {
+    width: 58px; height: 58px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; flex-shrink: 0; background: var(--gray-50);
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-info h4 { font-size: 14px; font-weight: 700; }
+  .cart-item-info p { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
+  .cart-item-info .item-price { font-size: 15px; font-weight: 700; color: var(--green-700); margin-top: 6px; font-family: 'Plus Jakarta Sans', sans-serif; }
+  .cart-item-qty { display: flex; align-items: center; gap: 8px; }
+  .cart-qty-btn {
+    width: 28px; height: 28px; border-radius: 8px;
+    border: 1.5px solid var(--gray-200); background: white;
+    cursor: pointer; font-size: 14px; color: var(--gray-600);
+    display: flex; align-items: center; justify-content: center;
+    transition: all .2s;
+  }
+  .cart-qty-btn:hover { border-color: var(--green-400); color: var(--green-600); background: var(--green-50); }
+  .cart-qty-num { font-size: 14px; font-weight: 700; min-width: 20px; text-align: center; font-family: 'Plus Jakarta Sans', sans-serif; }
+  .cart-item-remove { color: var(--gray-300); cursor: pointer; font-size: 14px; transition: color .2s; margin-left: 8px; }
+  .cart-item-remove:hover { color: var(--red); }
+
+  .summary-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 14px; }
+  .summary-row .label { color: var(--gray-500); }
+  .summary-row .value { font-weight: 600; color: var(--gray-800); }
+  .summary-total { border-top: 1.5px dashed var(--gray-200); margin-top: 16px; padding-top: 16px; }
+  .summary-total .label { font-size: 16px; font-weight: 700; color: var(--gray-900); }
+  .summary-total .value { font-size: 20px; font-weight: 800; color: var(--green-700); font-family: 'Plus Jakarta Sans', sans-serif; }
+
+  .promo-input {
+    display: flex; gap: 8px; margin-bottom: 20px;
+  }
+  .promo-input .form-control { flex: 1; padding: 10px 12px; font-size: 13px; }
+
+  /* ══════════════════════════════════
+     PAGE 4 — PAYMENT
+  ══════════════════════════════════ */
+  .payment-layout { display: grid; grid-template-columns: 1fr 340px; gap: 24px; }
+  .payment-methods { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  .payment-method {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 18px; border: 1.5px solid var(--gray-200);
+    border-radius: 14px; cursor: pointer; transition: all .2s;
+  }
+  .payment-method.selected { border-color: var(--green-500); background: var(--green-50); }
+  .payment-method-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; background: var(--gray-100);
+  }
+  .payment-method-info h4 { font-size: 14px; font-weight: 700; }
+  .payment-method-info p { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
+  .payment-method-radio {
+    margin-left: auto; width: 18px; height: 18px;
+    border-radius: 50%; border: 2px solid var(--gray-300);
+    display: flex; align-items: center; justify-content: center;
+    transition: all .2s;
+  }
+  .payment-method.selected .payment-method-radio {
+    border-color: var(--green-500); background: var(--green-500);
+  }
+  .payment-method.selected .payment-method-radio::after {
+    content: ''; width: 6px; height: 6px; border-radius: 50%; background: white;
+  }
+  .card-form { background: var(--gray-50); border-radius: 14px; padding: 20px; }
+  .card-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .payment-summary-card { background: white; border-radius: 20px; padding: 24px; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-100); }
+  .payment-summary-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 16px; }
+  .payment-order-item { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .payment-order-item .emoji { font-size: 22px; }
+  .payment-order-item .name { font-size: 13px; font-weight: 600; flex: 1; }
+  .payment-order-item .price { font-size: 13px; font-weight: 700; color: var(--green-700); font-family: 'Plus Jakarta Sans', sans-serif; }
+
+  /* ══════════════════════════════════
+     PAGE 5 — CONFIRMATION
+  ══════════════════════════════════ */
+  #page-confirmation .page-content { display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 64px); }
+  .confirm-card {
+    background: white; border-radius: 24px; padding: 48px 44px;
+    box-shadow: var(--shadow-lg); max-width: 520px; width: 100%;
+    text-align: center; border: 1px solid var(--gray-100);
+    animation: modalPop .4s ease;
+  }
+  .confirm-success-icon {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--green-100); display: flex;
+    align-items: center; justify-content: center;
+    margin: 0 auto 20px; font-size: 36px;
+    animation: bounceIn .5s ease .2s both;
+  }
+  @keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .confirm-card h2 { font-size: 26px; font-weight: 800; color: var(--gray-900); }
+  .confirm-card p { color: var(--gray-500); font-size: 14px; margin-top: 8px; }
+  .token-box {
+    background: var(--green-50); border: 2px dashed var(--green-400);
+    border-radius: 16px; padding: 22px; margin: 24px 0;
+  }
+  .token-label { font-size: 12px; font-weight: 700; color: var(--green-600); text-transform: uppercase; letter-spacing: .8px; }
+  .token-number {
+    font-size: 52px; font-weight: 800; color: var(--green-700);
+    font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: 6px;
+    margin-top: 6px; line-height: 1;
+  }
+  .token-sub { font-size: 12px; color: var(--gray-500); margin-top: 8px; }
+  .confirm-meta { display: flex; gap: 16px; justify-content: center; margin-bottom: 28px; }
+  .confirm-meta-item { text-align: center; }
+  .confirm-meta-item .meta-val { font-size: 20px; font-weight: 800; color: var(--gray-900); font-family: 'Plus Jakarta Sans', sans-serif; }
+  .confirm-meta-item .meta-key { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
+  .confirm-divider { width: 1px; background: var(--gray-200); }
+
+  /* ══════════════════════════════════
+     PAGE 6 — ORDER TRACKING
+  ══════════════════════════════════ */
+  .tracking-layout { display: grid; grid-template-columns: 1fr 320px; gap: 24px; }
+  .tracking-card { background: white; border-radius: 20px; padding: 30px; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-100); }
+  .tracking-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+  .tracking-header h3 { font-size: 18px; font-weight: 800; }
+  .tracking-steps { position: relative; }
+  .tracking-steps::before {
+    content: ''; position: absolute; left: 19px; top: 20px;
+    bottom: 20px; width: 2px; background: var(--gray-200);
+  }
+  .tracking-step { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 32px; position: relative; z-index: 1; }
+  .step-circle {
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 800; border: 2px solid var(--gray-200);
+    background: white; transition: all .3s;
+  }
+  .tracking-step.done .step-circle { background: var(--green-500); border-color: var(--green-500); color: white; }
+  .tracking-step.active .step-circle { background: var(--orange); border-color: var(--orange); color: white; box-shadow: 0 0 0 6px rgba(249,115,22,.15); animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 6px rgba(249,115,22,.15); } 50% { box-shadow: 0 0 0 10px rgba(249,115,22,.07); } }
+  .tracking-step.pending .step-circle { color: var(--gray-300); }
+  .step-info h4 { font-size: 15px; font-weight: 700; color: var(--gray-900); }
+  .tracking-step.pending .step-info h4 { color: var(--gray-400); }
+  .step-info p { font-size: 12.5px; color: var(--gray-400); margin-top: 4px; line-height: 1.5; }
+  .step-time { font-size: 11px; color: var(--gray-400); margin-top: 4px; }
+
+  .tracking-token-card { background: var(--green-700); border-radius: 20px; padding: 24px; color: white; }
+  .tracking-token-card h4 { font-size: 13px; opacity: .8; text-transform: uppercase; letter-spacing: .6px; }
+  .tracking-token-card .big-token { font-size: 56px; font-weight: 800; letter-spacing: 6px; font-family: 'Plus Jakarta Sans', sans-serif; margin: 8px 0; }
+  .tracking-token-card p { font-size: 12px; opacity: .75; }
+  .estimated-time {
+    background: white; border-radius: 14px; padding: 18px 20px;
+    margin-top: 16px; display: flex; align-items: center; gap: 12px;
+  }
+  .estimated-time .time-icon { font-size: 24px; }
+  .estimated-time h4 { font-size: 22px; font-weight: 800; color: var(--green-700); font-family: 'Plus Jakarta Sans', sans-serif; }
+  .estimated-time p { font-size: 11px; color: var(--gray-400); }
+  .tracking-order-items { margin-top: 20px; }
+  .tracking-order-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.1); }
+  .tracking-order-item .emoji { font-size: 20px; }
+  .tracking-order-item .name { font-size: 13px; opacity: .9; flex: 1; }
+  .tracking-order-item .qty { font-size: 12px; opacity: .6; }
+
+  /* ══════════════════════════════════
+     PAGE 7 — ORDER HISTORY
+  ══════════════════════════════════ */
+  .history-filter { display: flex; gap: 8px; margin-bottom: 20px; }
+  .history-filter-btn {
+    padding: 8px 18px; border-radius: 30px;
+    border: 1.5px solid var(--gray-200); background: white;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif; color: var(--gray-500);
+    transition: all .2s;
+  }
+  .history-filter-btn.active { border-color: var(--green-500); background: var(--green-50); color: var(--green-700); }
+  .history-card {
+    background: white; border-radius: 16px; padding: 20px 22px;
+    box-shadow: var(--shadow-sm); border: 1px solid var(--gray-100);
+    margin-bottom: 14px; transition: all .2s; cursor: pointer;
+  }
+  .history-card:hover { box-shadow: var(--shadow); transform: translateX(3px); }
+  .history-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .history-card-header .order-id { font-size: 13px; font-weight: 700; color: var(--gray-700); }
+  .history-card-header .order-date { font-size: 12px; color: var(--gray-400); }
+  .history-items-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .history-item-chip {
+    display: flex; align-items: center; gap: 5px;
+    background: var(--gray-50); border-radius: 8px; padding: 5px 10px;
+    font-size: 12px; color: var(--gray-600);
+  }
+  .history-card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--gray-50); }
+  .history-total { font-size: 16px; font-weight: 800; color: var(--green-700); font-family: 'Plus Jakarta Sans', sans-serif; }
+  .history-token { font-size: 12px; color: var(--gray-400); }
+
+  /* ══════════════════════════════════
+     PAGE 8 — FEEDBACK
+  ══════════════════════════════════ */
+  .feedback-layout { display: grid; grid-template-columns: 1fr 320px; gap: 24px; }
+  .feedback-card { background: white; border-radius: 20px; padding: 30px; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-100); }
+  .feedback-item { border: 1px solid var(--gray-100); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+  .feedback-item-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .feedback-item-header .emoji { font-size: 32px; }
+  .feedback-item-header h4 { font-size: 15px; font-weight: 700; }
+  .feedback-item-header p { font-size: 12px; color: var(--gray-400); }
+  .stars { display: flex; gap: 4px; margin-bottom: 12px; }
+  .star { font-size: 22px; cursor: pointer; filter: grayscale(1); opacity: .4; transition: all .2s; }
+  .star.active { filter: none; opacity: 1; }
+  .star:hover { transform: scale(1.2); }
+  .feedback-textarea {
+    width: 100%; padding: 12px 14px; border: 1.5px solid var(--gray-200);
+    border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 13.5px;
+    resize: vertical; min-height: 80px; outline: none; color: var(--gray-700);
+    transition: border-color .2s;
+  }
+  .feedback-textarea:focus { border-color: var(--green-400); }
+
+  /* ══════════════════════════════════
+     EMPTY STATE
+  ══════════════════════════════════ */
+  .empty-state { text-align: center; padding: 60px 20px; }
+  .empty-state .emoji { font-size: 64px; margin-bottom: 16px; }
+  .empty-state h3 { font-size: 18px; font-weight: 700; color: var(--gray-700); }
+  .empty-state p { font-size: 14px; color: var(--gray-400); margin-top: 6px; }
+
+  /* ══════════════════════════════════
+     TOAST
+  ══════════════════════════════════ */
+  .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+  .toast {
+    background: var(--gray-900); color: white; padding: 12px 18px;
+    border-radius: 12px; display: flex; align-items: center; gap: 10px;
+    font-size: 13.5px; box-shadow: var(--shadow-lg);
+    animation: toastIn .3s ease;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600;
+  }
+  .toast.success { background: var(--green-700); }
+  .toast.error { background: var(--red); }
+  @keyframes toastIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes toastOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(30px); } }
+
+  /* MISC */
+  .divider { height: 1px; background: var(--gray-100); margin: 20px 0; }
+  .card { background: white; border-radius: 16px; padding: 22px; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-100); }
+  .text-green { color: var(--green-600); }
+  .fw-700 { font-weight: 700; }
+  .mt-4 { margin-top: 4px; }
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .flex-between { display: flex; align-items: center; justify-content: space-between; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; background: var(--gray-100); border-radius: 20px; font-size: 12px; color: var(--gray-600); }
+</style>
+</head>
+<body>
+
+<!-- ─────────────────────────────────────────
+     PAGE 1: LOGIN
+───────────────────────────────────────── -->
+<div id="page-login" class="page active" style="flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; background: linear-gradient(135deg, #0f2412 0%, #14532d 40%, #166534 70%, #1a7340 100%);">
+  <div class="login-container">
+    <div class="login-left">
+      <div class="login-brand">
+        <div class="login-brand-icon">🍽️</div>
+        <div>
+          <h2>Campus Bites</h2>
+          <p>Smart Canteen System</p>
+        </div>
+      </div>
+      <div class="login-tagline">
+        <h1>Order Smarter,<br/>Eat Fresher.</h1>
+        <p>Skip the queue, track your food live, and enjoy fresh campus meals with just a few clicks.</p>
+      </div>
+      <div class="login-features">
+        <div class="login-feature"><div class="login-feature-dot"></div> Pre-order & get digital token</div>
+        <div class="login-feature"><div class="login-feature-dot"></div> Live order status tracking</div>
+        <div class="login-feature"><div class="login-feature-dot"></div> Multiple payment options</div>
+        <div class="login-feature"><div class="login-feature-dot"></div> Rate & review your meals</div>
+      </div>
+    </div>
+    <div class="login-right">
+      <h3>Welcome back 👋</h3>
+      <p>Sign in to your account to continue</p>
+      <div class="role-tabs">
+        <div class="role-tab active" onclick="selectRole(this,'student')">🎓 Student</div>
+        <div class="role-tab" onclick="selectRole(this,'staff')">👨‍🍳 Staff</div>
+        <div class="role-tab" onclick="selectRole(this,'admin')">⚙️ Admin</div>
+      </div>
+      <div class="form-group">
+        <label>Student ID / Email</label>
+        <div class="input-icon">
+          <i class="fa fa-user"></i>
+          <input class="form-control" type="text" placeholder="e.g. 2024-CSE-001" value="2024-CSE-042"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-icon">
+          <i class="fa fa-lock"></i>
+          <input class="form-control" type="password" placeholder="Enter your password" value="••••••••"/>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:22px;">
+        <a href="#" style="font-size:13px;color:var(--green-600);text-decoration:none;font-weight:600;">Forgot password?</a>
+      </div>
+      <button class="btn btn-primary btn-lg btn-block" onclick="gotoPage('page-home')">
+        <i class="fa fa-sign-in-alt"></i> Sign In
+      </button>
+      <p style="text-align:center;margin-top:18px;font-size:13px;color:var(--gray-400);">Don't have an account? <a href="#" style="color:var(--green-600);font-weight:600;">Register here</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────
+     SHARED APP SHELL (Sidebar + Content)
+     Used for: home, menu, cart, payment,
+               confirmation, tracking, history, feedback
+───────────────────────────────────────── -->
+
+<!-- PAGE 2: HOME -->
+<div id="page-home" class="page" style="flex-direction:row;width:100%;">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-icon">🍽️</div>
+      <div class="sidebar-brand-text"><h3>Campus Bites</h3><p>Smart Canteen</p></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Menu</div>
+      <div class="nav-item active" onclick="gotoPage('page-home')"><i class="fa fa-home"></i> Home</div>
+      <div class="nav-item" onclick="gotoPage('page-menu')"><i class="fa fa-utensils"></i> Browse Menu</div>
+      <div class="nav-item" onclick="gotoPage('page-cart')"><i class="fa fa-shopping-cart"></i> My Cart <span class="nav-badge" id="cart-badge-home">3</span></div>
+      <div class="nav-section-label" style="margin-top:10px;">Orders</div>
+      <div class="nav-item" onclick="gotoPage('page-tracking')"><i class="fa fa-map-marker-alt"></i> Track Order</div>
+      <div class="nav-item" onclick="gotoPage('page-history')"><i class="fa fa-history"></i> Order History</div>
+      <div class="nav-item" onclick="gotoPage('page-feedback')"><i class="fa fa-star"></i> Feedback</div>
+      <div class="nav-section-label" style="margin-top:10px;">Account</div>
+      <div class="nav-item"><i class="fa fa-cog"></i> Settings</div>
+      <div class="nav-item" onclick="gotoPage('page-login')" style="color:var(--red)"><i class="fa fa-sign-out-alt"></i> Logout</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar">R</div>
+        <div class="user-info"><h5>Rafiq Ahmed</h5><p>2024-CSE-042</p></div>
+      </div>
+    </div>
+  </aside>
+  <!-- CONTENT -->
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-left"><h2>Good afternoon, Rafiq! 👋</h2><p>What would you like to eat today?</p></div>
+      <div class="topbar-right">
+        <div class="search-bar"><i class="fa fa-search"></i><input type="text" placeholder="Search food items…" oninput="filterSearch(this.value)"/></div>
+        <div class="topbar-icon" onclick="gotoPage('page-cart')"><i class="fa fa-shopping-cart"></i><div class="dot"></div></div>
+        <div class="topbar-icon"><i class="fa fa-bell"></i></div>
+      </div>
+    </div>
+    <div class="page-content">
+      <!-- Hero -->
+      <div class="hero-banner">
+        <div class="hero-text">
+          <h2>Today's Special 🔥</h2>
+          <p>Fresh Chicken Biryani — only ৳90<br/>Available until 2:00 PM today</p>
+          <button class="btn" onclick="openItemModal('biryani')"><i class="fa fa-plus"></i> Order Now</button>
+        </div>
+        <div class="hero-emoji">🍛</div>
+      </div>
+      <!-- Promo -->
+      <div class="promo-banner">
+        <div>
+          <h3>🎉 Use code <strong>CAMPUS20</strong> for 20% off!</h3>
+          <p>Valid on all orders above ৳100 today only</p>
+        </div>
+        <button class="btn">Copy Code</button>
+      </div>
+      <!-- Categories -->
+      <div class="section-header"><h3>Categories</h3></div>
+      <div class="categories-row">
+        <div class="cat-pill active" onclick="filterCat(this,'all')"><span class="emoji">🍽️</span> All</div>
+        <div class="cat-pill" onclick="filterCat(this,'rice')"><span class="emoji">🍚</span> Rice & Curry</div>
+        <div class="cat-pill" onclick="filterCat(this,'bread')"><span class="emoji">🫓</span> Bread & Paratha</div>
+        <div class="cat-pill" onclick="filterCat(this,'snacks')"><span class="emoji">🍟</span> Snacks</div>
+        <div class="cat-pill" onclick="filterCat(this,'drinks')"><span class="emoji">🥤</span> Drinks</div>
+        <div class="cat-pill" onclick="filterCat(this,'dessert')"><span class="emoji">🍮</span> Dessert</div>
+      </div>
+      <!-- Food Grid -->
+      <div class="section-header"><h3>Popular Items</h3><a onclick="gotoPage('page-menu')">View all →</a></div>
+      <div class="food-grid" id="food-grid">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3: MENU -->
+<div id="page-menu" class="page" style="flex-direction:row;width:100%;">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><div class="sidebar-brand-icon">🍽️</div><div class="sidebar-brand-text"><h3>Campus Bites</h3><p>Smart Canteen</p></div></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Menu</div>
+      <div class="nav-item" onclick="gotoPage('page-home')"><i class="fa fa-home"></i> Home</div>
+      <div class="nav-item active" onclick="gotoPage('page-menu')"><i class="fa fa-utensils"></i> Browse Menu</div>
+      <div class="nav-item" onclick="gotoPage('page-cart')"><i class="fa fa-shopping-cart"></i> My Cart <span class="nav-badge">3</span></div>
+      <div class="nav-section-label" style="margin-top:10px;">Orders</div>
+      <div class="nav-item" onclick="gotoPage('page-tracking')"><i class="fa fa-map-marker-alt"></i> Track Order</div>
+      <div class="nav-item" onclick="gotoPage('page-history')"><i class="fa fa-history"></i> Order History</div>
+      <div class="nav-item" onclick="gotoPage('page-feedback')"><i class="fa fa-star"></i> Feedback</div>
+      <div class="nav-section-label" style="margin-top:10px;">Account</div>
+      <div class="nav-item"><i class="fa fa-cog"></i> Settings</div>
+      <div class="nav-item" onclick="gotoPage('page-login')" style="color:var(--red)"><i class="fa fa-sign-out-alt"></i> Logout</div>
+    </nav>
+    <div class="sidebar-footer"><div class="sidebar-user"><div class="user-avatar">R</div><div class="user-info"><h5>Rafiq Ahmed</h5><p>2024-CSE-042</p></div></div></div>
+  </aside>
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-left"><h2>Browse Menu</h2><p>Fresh items updated daily</p></div>
+      <div class="topbar-right">
+        <div class="search-bar"><i class="fa fa-search"></i><input type="text" placeholder="Search items…" oninput="filterSearch(this.value)"/></div>
+        <div class="topbar-icon" onclick="gotoPage('page-cart')"><i class="fa fa-shopping-cart"></i><div class="dot"></div></div>
+      </div>
+    </div>
+    <div class="page-content">
+      <div class="categories-row" style="margin-bottom:24px;">
+        <div class="cat-pill active" onclick="filterCat(this,'all')"><span class="emoji">🍽️</span> All</div>
+        <div class="cat-pill" onclick="filterCat(this,'rice')"><span class="emoji">🍚</span> Rice & Curry</div>
+        <div class="cat-pill" onclick="filterCat(this,'bread')"><span class="emoji">🫓</span> Bread & Paratha</div>
+        <div class="cat-pill" onclick="filterCat(this,'snacks')"><span class="emoji">🍟</span> Snacks</div>
+        <div class="cat-pill" onclick="filterCat(this,'drinks')"><span class="emoji">🥤</span> Drinks</div>
+        <div class="cat-pill" onclick="filterCat(this,'dessert')"><span class="emoji">🍮</span> Dessert</div>
+      </div>
+      <div id="menu-results-header" style="font-size:13px;color:var(--gray-400);margin-bottom:14px;">Showing <strong id="result-count">12</strong> items</div>
+      <div class="food-grid" id="full-food-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4: CART -->
+<div id="page-cart" class="page" style="flex-direction:row;width:100%;">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><div class="sidebar-brand-icon">🍽️</div><div class="sidebar-brand-text"><h3>Campus Bites</h3><p>Smart Canteen</p></div></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Menu</div>
+      <div class="nav-item" onclick="gotoPage('page-home')"><i class="fa fa-home"></i> Home</div>
+      <div class="nav-item" onclick="gotoPage('page-menu')"><i class="fa fa-utensils"></i> Browse Menu</div>
+      <div class="nav-item active" onclick="gotoPage('page-cart')"><i class="fa fa-shopping-cart"></i> My Cart <span class="nav-badge">3</span></div>
+      <div class="nav-section-label" style="margin-top:10px;">Orders</div>
+      <div class="nav-item" onclick="gotoPage('page-tracking')"><i class="fa fa-map-marker-alt"></i> Track Order</div>
+      <div class="nav-item" onclick="gotoPage('page-history')"><i class="fa fa-history"></i> Order History</div>
+      <div class="nav-item" onclick="gotoPage('page-feedback')"><i class="fa fa-star"></i> Feedback</div>
+      <div class="nav-section-label" style="margin-top:10px;">Account</div>
+      <div class="nav-item"><i class="fa fa-cog"></i> Settings</div>
+      <div class="nav-item" onclick="gotoPage('page-login')" style="color:var(--red)"><i class="fa fa-sign-out-alt"></i> Logout</div>
+    </nav>
+    <div class="sidebar-footer"><div class="sidebar-user"><div class="user-avatar">R</div><div class="user-info"><h5>Rafiq Ahmed</h5><p>2024-CSE-042</p></div></div></div>
+  </aside>
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-left"><h2>My Cart 🛒</h2><p>Review your order before checkout</p></div>
+      <div class="topbar-right"><button class="btn btn-ghost" onclick="gotoPage('page-menu')"><i class="fa fa-arrow-left"></i> Continue Shopping</button></div>
+    </div>
+    <div class="page-content">
+      <div class="cart-layout">
+        <div class="cart-items-card">
+          <h3>Order Items</h3>
+          <div id="cart-items-list">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+        <div>
+          <div class="cart-summary-card">
+            <h3>Order Summary</h3>
+            <div class="promo-input">
+              <input class="form-control" type="text" placeholder="Promo code…" id="promo-input"/>
+              <button class="btn btn-outline btn-sm" onclick="applyPromo()">Apply</button>
+            </div>
+            <div class="summary-row"><span class="label">Subtotal</span><span class="value" id="cart-subtotal">৳280</span></div>
+            <div class="summary-row"><span class="label">Discount</span><span class="value" style="color:var(--green-600)" id="cart-discount">-৳0</span></div>
+            <div class="summary-row"><span class="label">Service Fee</span><span class="value">৳10</span></div>
+            <div class="summary-row summary-total flex-between"><span class="label">Total</span><span class="value" id="cart-total">৳290</span></div>
+            <div class="divider"></div>
+            <div style="background:var(--green-50);border-radius:10px;padding:12px 14px;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+              <i class="fa fa-clock" style="color:var(--green-600);"></i>
+              <span style="font-size:13px;color:var(--green-700);">Estimated pickup: <strong>15–20 mins</strong></span>
+            </div>
+            <button class="btn btn-primary btn-lg btn-block" onclick="gotoPage('page-payment')">
+              <i class="fa fa-credit-card"></i> Proceed to Payment
+            </button>
+          </div>
+          <div class="card" style="margin-top:14px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+              <i class="fa fa-info-circle" style="color:var(--green-500)"></i>
+              <span style="font-size:13px;font-weight:700;color:var(--gray-700)">Order Policy</span>
+            </div>
+            <p style="font-size:12.5px;color:var(--gray-500);line-height:1.6;">Unpaid orders are automatically cancelled after <strong>10 minutes</strong>. Payment must be completed before food preparation begins.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5: PAYMENT -->
+<div id="page-payment" class="page" style="flex-direction:row;width:100%;">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><div class="sidebar-brand-icon">🍽️</div><div class="sidebar-brand-text"><h3>Campus Bites</h3><p>Smart Canteen</p></div></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Menu</div>
+      <div class="nav-item" onclick="gotoPage('page-home')"><i class="fa fa-home"></i> Home</div>
+      <div class="nav-item" onclick="gotoPage('page-menu')"><i class="fa fa-utensils"></i> Browse Menu</div>
+      <div class="nav-item" onclick="gotoPage('page-cart')"><i class="fa fa-shopping-cart"></i> My Cart</div>
+      <div class="nav-section-label" style="margin-top:10px;">Orders</div>
+      <div class="nav-item" onclick="gotoPage('page-tracking')"><i class="fa fa-map-marker-alt"></i> Track Order</div>
+      <div class="nav-item" onclick="gotoPage('page-history')"><i class="fa fa-history"></i> Order History</div>
+      <div class="nav-item" onclick="gotoPage('page-feedback')"><i class="fa fa-star"></i> Feedback</div>
+      <div class="nav-section-label" style="margin-top:10px;">Account</div>
+      <div class="nav-item"><i class="fa fa-cog"></i> Settings</div>
+    </nav>
+    <div class="sidebar-footer"><div class="sidebar-user"><div class="user-avatar">R</div><div class="user-info"><h5>Rafiq Ahmed</h5><p>2024-CSE-042</p></div></div></div>
+  </aside>
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-left"><h2>Payment 💳</h2><p>Choose your payment method</p></div>
+      <div class="topbar-right"><button class="btn btn-ghost" onclick="gotoPage('page-cart')"><i class="fa fa-arrow-left"></i> Back to Cart</button></div>
+    </div>
+    <div class="page-content">
+      <div class="payment-layout">
+        <div>
+          <!-- Steps -->
+          <div style="display:flex;align-items:center;gap:0;margin-bottom:28px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="width:28px;height:28px;background:var(--green-500);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:12px;font-weight:700;">✓</div>
+              <span style="font-size:13px;font-weight:600;color:var(--green-600);">Cart</span>
+            </div>
+            <div style="flex:1;height:2px;background:var(--green-400);margin:0 10px;"></div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="width:28px;height:28px;background:var(--green-500);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:12px;font-weight:700;">2</div>
+              <span style="font-size:13px;font-weight:700;color:var(--green-600);">Payment</span>
+            </div>
+            <div style="flex:1;height:2px;background:var(--gray-200);margin:0 10px;"></div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="width:28px;height:28px;background:var(--gray-200);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gray-400);font-size:12px;font-weight:700;">3</div>
+              <span style="font-size:13px;color:var(--gray-400);">Confirmed</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;font-weight:800;margin-bottom:18px;">Select Payment Method</h3>
+            <div class="payment-methods">
+              <div class="payment-method selected" onclick="selectPayment(this)">
+                <div class="payment-method-icon">💳</div>
+                <div class="payment-method-info"><h4>Credit / Debit Card</h4><p>Visa, Mastercard, DBBL</p></div>
+                <div class="payment-method-radio"></div>
+              </div>
+              <div class="payment-method" onclick="selectPayment(this)">
+                <div class="payment-method-icon">📱</div>
+                <div class="payment-method-info"><h4>bKash</h4><p>Mobile banking</p></div>
+                <div class="payment-method-radio"></div>
+              </div>
+              <div class="payment-method" onclick="selectPayment(this)">
+                <div class="payment-method-icon">🏦</div>
+                <div class="payment-method-info"><h4>Nagad</h4><p>Mobile banking</p></div>
+                <div class="payment-method-radio"></div>
+              </div>
+              <div class="payment-method" onclick="selectPayment(this)">
+                <div class="payment-method-icon">💵</div>
+                <div class="payment-method-info"><h4>Campus Wallet</h4><p>Balance: ৳450.00</p></div>
+                <div class="payment-method-radio"></div>
+              </div>
+            </div>
+            <div class="card-form">
+              <h4 style="font-size:14px;font-weight:700;margin-bottom:14px;">Card Details</h4>
+              <div class="form-group">
+                <label>Card Number</label>
+                <div class="input-icon"><i class="fa fa-credit-card"></i><input class="form-control" type="text" placeholder="1234 5678 9012 3456"/></div>
+              </div>
+              <div class="card-form-grid">
+                <div class="form-group"><label>Expiry Date</label><input class="form-control" type="text" placeholder="MM / YY"/></div>
+                <div class="form-group"><label>CVV</label><input class="form-control" type="text" placeholder="•••"/></div>
+              </div>
+              <div class="form-group"><label>Cardholder Name</label><input class="form-control" type="text" placeholder="Name on card" value="Rafiq Ahmed"/></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="payment-summary-card">
+            <h3>Order Summary</h3>
+            <div class="payment-order-item"><span class="emoji">🍛</span><span class="name">Chicken Biryani × 1</span><span class="price">৳90</span></div>
+            <div class="payment-order-item"><span class="emoji">🥞</span><span class="name">Paratha + Egg × 2</span><span class="price">৳80</span></div>
+            <div class="payment-order-item"><span class="emoji">🥤</span><span class="name">Mango Lassi × 1</span><span class="price">৳45</span></div>
+            <div class="payment-order-item"><span class="emoji">🍟</span><span class="name">Chicken Fries × 1</span><span class="price">৳65</span></div>
+            <div class="divider"></div>
+            <div class="summary-row"><span class="label">Subtotal</span><span class="value">৳280</span></div>
+            <div class="summary-row"><span class="label">Service Fee</span><span class="value">৳10</span></div>
+            <div class="summary-row summary-total flex-between"><span class="label">Total</span><span class="value">৳290</span></div>
+            <div class="divider"></div>
+            <div style="background:var(--green-50);border-radius:10px;padding:12px;margin-bottom:16px;font-size:12.5px;color:var(--green-700);display:flex;gap:8px;align-items:center;">
+              <i class="fa fa-shield-alt"></i>
+              <span>Your payment is secured with 256-bit encryption</span>
+            </div>
+            <button class="btn btn-primary btn-lg btn-block" onclick="confirmPayment()">
+              <i class="fa fa-lock"></i> Pay ৳290
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 6: ORDER CONFIRMATION -->
+<div id="page-confirmation" class="page" style="flex-direction:row;width:100%;">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><div class="sidebar-brand-icon">🍽️</div><div class="sidebar-brand-text"><h3>Campus Bites</h3><p>Smart Canteen</p></div></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Menu</div>
+      <div class="nav-item" onclick="gotoPage('page-home')"><i class="fa fa-home"></i> Home</div>
+      <div class="nav-item" onclick="gotoPage('page-menu')"><i class="fa fa-utensils"></i> Browse Menu</div>
+      <div class="nav-item" onclick="gotoPage('page-cart')"><i class="fa fa-shopping-cart"></i> My Cart</div>
+      <div class="nav-section-label" style="margin-top:10px;">Orders</div>
+      <div class="nav-item active" onclick="gotoPage('page-tracking')"><i class="fa fa-map-marker-alt"></i> Track Order</div>
+      <div class="nav-item" onclick="gotoPage('page-history')"><i class="fa fa-history"></i> Order History</div>
+      <div class="nav-item" onclick="gotoPage('page-feedback')"><i class="fa fa-star"></i> Feedback</div>
+    </nav>
+    <div class="sidebar-footer"><div class="sidebar-user"><div class="user-avatar">R</div><div class="user-info"><h5>Rafiq Ahmed</h5><p>2024-CSE-042</p></div></div></div>
+  </aside>
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-left"><h2>Order Placed!</h2><p>Your order is confirmed</p></div>
+    </div>
+    <div class="page-content" style="display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 64px);">
+      <div class="confirm-card">
+        <div class="confirm-success-icon">✅</div>
+        <h2>Order Confirmed!</h2>
+        <p>Your payment was successful. Head to the canteen when your token is called.</p>
+        <div class="token-box">
+          <div class="token-label">Your Digital Token</div>
+          <div class="token-number">042</div>
+          <div class="token-sub">Show this token at the counter when collecting your order</div>
+        </div>
+        <div class="confirm-meta">
+          <div class="confirm-meta-item"><div class="meta-val">15–20</div><div class="meta-key">Est. Minutes</div></div>
+          <div class="confirm-divider"></div>
+          <div class="confirm-meta-item"><div class="meta-val">৳290</div><div class="meta-key">Paid</div></div>
+          <div class="confirm-divider"></div>
+          <div class="confirm-meta-item"><div class="meta-val">4 items</div><div class="meta-key">Items</div></div>
+        </div>
+        <div style="display:flex;gap:12px;">
+          <button class="btn btn-primary btn-lg" style="flex:1;" onclick="gotoPage('page-tracking')"><i class="fa fa-map-marker-alt"></i> Track Order</button>
+          <button class="btn btn-ghost btn-lg" style="flex:1;" onclick="gotoPage('page-home')"><i class="fa fa-home"></i> Home</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 7: LIVE TRACKING -->
+<div id="page-tracking" class="page" style="flex-direction:row;width:100%;">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><div class="sidebar-brand-icon">🍽️</div><div class="sidebar-brand-text"><h3>Campus Bites</h3><p>Smart Canteen</p></div></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Menu</div>
+      <div class="nav-item" onclick="gotoPage('page-home')"><i class="fa fa-home"></i> Home</div>
+      <div class="nav-item" onclick="gotoPage('page-menu')"><i class="fa fa-utensils"></i> Browse Menu</div>
+      <div class="nav-item" onclick="gotoPage('page-cart')"><i class="fa fa-shopping-cart"></i> My Cart</div>
+      <div class="nav-section-label" style="margin-top:10px;">Orders</div>
+      <div class="nav-item active" onclick="gotoPage('page-tracking')"><i class="fa fa-map-marker-alt"></i> Track Order</div>
+      <div class="nav-item" onclick="gotoPage('page-history')"><i class="fa fa-history"></i> Order History</div>
+      <div class="nav-item" onclick="gotoPage('page-feedback')"><i class="fa fa-star"></i> Feedback</div>
+      <div class="nav-section-label" style="margin-top:10px;">Account</div>
+      <div class="nav-item"><i class="fa fa-cog"></i> Settings</div>
+    </nav>
+    <div class="sidebar-footer"><div class="sidebar-user"><div class="user-avatar">R</div><div class="user-info"><h5>Rafiq Ahmed</h5><p>2024-CSE-042</p></div></div></div>
+  </aside>
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-left"><h2>Live Order Tracking 📍</h2><p>Order #ORD-2024-042</p></div>
+      <div class="topbar-right">
+        <span class="badge badge-orange" style="padding:8px 14px;font-size:12px;">🔥 Being Prepared</span>
+      </div>
+    </div>
+    <div class="page-content">
+      <div class="tracking-layout">
+        <div class="tracking-card">
+          <div class="tracking-header">
+            <h3>Order Status</h3>
+            <span class="badge badge-orange">In Progress</span>
+          </div>
+          <div class="tracking-steps">
+            <div class="tracking-step done">
+              <div class="step-circle"><i class="fa fa-check"></i></div>
+              <div class="step-info">
+                <h4>Order Placed</h4>
+                <p>Your order has been received and confirmed.</p>
+                <div class="step-time">2:14 PM · Today</div>
+              </div>
+            </div>
+            <div class="tracking-step done">
+              <div class="step-circle"><i class="fa fa-check"></i></div>
+              <div class="step-info">
+                <h4>Payment Confirmed</h4>
+                <p>৳290 paid successfully via Credit Card.</p>
+                <div class="step-time">2:14 PM · Today</div>
+              </div>
+            </div>
+            <div class="tracking-step active">
+              <div class="step-circle"><i class="fa fa-fire"></i></div>
+              <div class="step-info">
+                <h4>Preparing Your Food 🔥</h4>
+                <p>Our chefs are working on your order right now. Hang tight!</p>
+                <div class="step-time">2:16 PM · In progress…</div>
+              </div>
+            </div>
+            <div class="tracking-step pending">
+              <div class="step-circle">4</div>
+              <div class="step-info">
+                <h4>Ready for Pickup</h4>
+                <p>We'll notify you when your order is ready to collect.</p>
+              </div>
+            </div>
+            <div class="tracking-step pending">
+              <div class="step-circle">5</div>
+              <div class="step-info">
+                <h4>Picked Up</h4>
+                <p>Enjoy your meal! Don't forget to rate us.</p>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:28px;padding-top:20px;border-top:1px solid var(--gray-100);">
+            <button class="btn btn-outline" onclick="simulateNextStep()"><i class="fa fa-sync"></i> Simulate Next Step</button>
+            <span style="font-size:12px;color:var(--gray-400);margin-left:12px;">Demo: click to advance order stage</span>
+          </div>
+        </div>
+        <div>
+          <div class="tracking-token-card">
+            <h4>Your Token</h4>
+            <div class="big-token">042</div>
+            <p>Show at counter when collecting</p>
+            <div class="estimated-time">
+              <div class="time-icon">⏱️</div>
+              <div>
+                <h4>~14 min</h4>
+                <p>Estimated time remaining</p>
+              </div>
+            </div>
+            <div class="tracking-order-items">
+              <div style="font-size:12px;opacity:.6;margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;">Your Items</div>
+              <div class="tracking-order-item"><span class="emoji">🍛</span><span class="name">Chicken Biryani</span><span class="qty">×1</span></div>
+              <div class="tracking-order-item"><span class="emoji">🥞</span><span class="name">Paratha + Egg</span><span class="qty">×2</span></div>
+              <div class="tracking-order-item"><span class="emoji">🥤</span><span class="name">Mango Lassi</span><span class="qty">×1</span></div>
+              <div class="tracking-order-item"><span class="emoji">🍟</span><span class="name">Chicken Fries</span><span class="qty">×1</span></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:14px;">
+            <div style="font-size:13px;font-weight:700;margin-bottom:10px;"><i class="fa fa-map-pin" style="color:var(--green-500);margin-right:6px;"></i>Pickup Location</div>
+            <p style="font-size:13px;color:var(--gray-600);">Campus Bites — Ground Floor, Building A<br/>Counter 3 (Token 040–060)</p>
+            <div style="margin-top:12px;background:var(--gray-50);border-radius:10px;height:100px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--gray-400);">📍 Map view</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 8: ORDER HISTORY -->
+<div id="page-history" class="page" style="flex-direction:row;width:100%;">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><div class="sidebar-brand-icon">🍽️</div><div class="sidebar-brand-text"><h3>Campus Bites</h3><p>Smart Canteen</p></div></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Menu</div>
+      <div class="nav-item" onclick="gotoPage('page-home')"><i class="fa fa-home"></i> Home</div>
+      <div class="nav-item" onclick="gotoPage('page-menu')"><i class="fa fa-utensils"></i> Browse Menu</div>
+      <div class="nav-item" onclick="gotoPage('page-cart')"><i class="fa fa-shopping-cart"></i> My Cart</div>
+      <div class="nav-section-label" style="margin-top:10px;">Orders</div>
+      <div class="nav-item" onclick="gotoPage('page-tracking')"><i class="fa fa-map-marker-alt"></i> Track Order</div>
+      <div class="nav-item active" onclick="gotoPage('page-history')"><i class="fa fa-history"></i> Order History</div>
+      <div class="nav-item" onclick="gotoPage('page-feedback')"><i class="fa fa-star"></i> Feedback</div>
+      <div class="nav-section-label" style="margin-top:10px;">Account</div>
+      <div class="nav-item"><i class="fa fa-cog"></i> Settings</div>
+    </nav>
+    <div class="sidebar-footer"><div class="sidebar-user"><div class="user-avatar">R</div><div class="user-info"><h5>Rafiq Ahmed</h5><p>2024-CSE-042</p></div></div></div>
+  </aside>
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-left"><h2>Order History</h2><p>All your past orders</p></div>
+    </div>
+    <div class="page-content">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px;">
+        <div class="card" style="text-align:center;padding:18px;">
+          <div style="font-size:26px;font-weight:800;color:var(--green-700);font-family:'Plus Jakarta Sans',sans-serif;">24</div>
+          <div style="font-size:12px;color:var(--gray-400);margin-top:4px;">Total Orders</div>
+        </div>
+        <div class="card" style="text-align:center;padding:18px;">
+          <div style="font-size:26px;font-weight:800;color:var(--green-700);font-family:'Plus Jakarta Sans',sans-serif;">৳3,420</div>
+          <div style="font-size:12px;color:var(--gray-400);margin-top:4px;">Total Spent</div>
+        </div>
+        <div class="card" style="text-align:center;padding:18px;">
+          <div style="font-size:26px;font-weight:800;color:var(--yellow);font-family:'Plus Jakarta Sans',sans-serif;">4.6 ⭐</div>
+          <div style="font-size:12px;color:var(--gray-400);margin-top:4px;">Avg. Rating Given</div>
+        </div>
+      </div>
+      <div class="history-filter">
+        <button class="history-filter-btn active">All</button>
+        <button class="history-filter-btn" onclick="toggleHistoryFilter(this)">Completed</button>
+        <button class="history-filter-btn" onclick="toggleHistoryFilter(this)">Active</button>
+        <button class="history-filter-btn" onclick="toggleHistoryFilter(this)">Cancelled</button>
+      </div>
+      <!-- History Cards -->
+      <div class="history-card">
+        <div class="history-card-header"><span class="order-id">#ORD-2024-042</span><span class="order-date">Today, 2:14 PM</span></div>
+        <div class="history-items-row">
+          <div class="history-item-chip">🍛 Chicken Biryani</div>
+          <div class="history-item-chip">🥞 Paratha ×2</div>
+          <div class="history-item-chip">🥤 Mango Lassi</div>
+          <div class="history-item-chip">🍟 Chicken Fries</div>
+        </div>
+        <div class="history-card-footer">
+          <span class="history-total">৳290</span>
+          <span class="badge badge-orange">In Progress</span>
+          <span class="history-token">Token: 042</span>
+          <button class="btn btn-outline btn-sm" onclick="gotoPage('page-tracking')">Track</button>
+        </div>
+      </div>
+      <div class="history-card">
+        <div class="history-card-header"><span class="order-id">#ORD-2024-031</span><span class="order-date">Yesterday, 1:05 PM</span></div>
+        <div class="history-items-row">
+          <div class="history-item-chip">🍚 Khichuri</div>
+          <div class="history-item-chip">🐟 Fish Fry</div>
+          <div class="history-item-chip">☕ Milk Tea</div>
+        </div>
+        <div class="history-card-footer">
+          <span class="history-total">৳160</span>
+          <span class="badge badge-green">Completed</span>
+          <span class="history-token">Token: 031</span>
+          <button class="btn btn-ghost btn-sm" onclick="gotoPage('page-feedback')">Rate</button>
+        </div>
+      </div>
+      <div class="history-card">
+        <div class="history-card-header"><span class="order-id">#ORD-2024-018</span><span class="order-date">Dec 24, 12:45 PM</span></div>
+        <div class="history-items-row">
+          <div class="history-item-chip">🍔 Chicken Burger</div>
+          <div class="history-item-chip">🍟 Fries</div>
+          <div class="history-item-chip">🥤 Cold Drink</div>
+        </div>
+        <div class="history-card-footer">
+          <span class="history-total">৳220</span>
+          <span class="badge badge-green">Completed</span>
+          <span class="history-token">Token: 018</span>
+          <button class="btn btn-ghost btn-sm" onclick="gotoPage('page-feedback')">Rate</button>
+        </div>
+      </div>
+      <div class="history-card">
+        <div class="history-card-header"><span class="order-id">#ORD-2024-011</span><span class="order-date">Dec 22, 9:30 AM</span></div>
+        <div class="history-items-row">
+          <div class="history-item-chip">☕ Milk Tea ×2</div>
+          <div class="history-item-chip">🥐 Butter Toast</div>
+        </div>
+        <div class="history-card-footer">
+          <span class="history-total">৳60</span>
+          <span class="badge badge-red">Cancelled</span>
+          <span class="history-token" style="color:var(--red)">Auto-cancelled (unpaid)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 9: FEEDBACK -->
+<div id="page-feedback" class="page" style="flex-direction:row;width:100%;">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><div class="sidebar-brand-icon">🍽️</div><div class="sidebar-brand-text"><h3>Campus Bites</h3><p>Smart Canteen</p></div></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Menu</div>
+      <div class="nav-item" onclick="gotoPage('page-home')"><i class="fa fa-home"></i> Home</div>
+      <div class="nav-item" onclick="gotoPage('page-menu')"><i class="fa fa-utensils"></i> Browse Menu</div>
+      <div class="nav-item" onclick="gotoPage('page-cart')"><i class="fa fa-shopping-cart"></i> My Cart</div>
+      <div class="nav-section-label" style="margin-top:10px;">Orders</div>
+      <div class="nav-item" onclick="gotoPage('page-tracking')"><i class="fa fa-map-marker-alt"></i> Track Order</div>
+      <div class="nav-item" onclick="gotoPage('page-history')"><i class="fa fa-history"></i> Order History</div>
+      <div class="nav-item active" onclick="gotoPage('page-feedback')"><i class="fa fa-star"></i> Feedback</div>
+      <div class="nav-section-label" style="margin-top:10px;">Account</div>
+      <div class="nav-item"><i class="fa fa-cog"></i> Settings</div>
+    </nav>
+    <div class="sidebar-footer"><div class="sidebar-user"><div class="user-avatar">R</div><div class="user-info"><h5>Rafiq Ahmed</h5><p>2024-CSE-042</p></div></div></div>
+  </aside>
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-left"><h2>Feedback ⭐</h2><p>Rate your recent order — #ORD-2024-031</p></div>
+    </div>
+    <div class="page-content">
+      <div class="feedback-layout">
+        <div>
+          <div class="feedback-card" style="margin-bottom:20px;">
+            <h3 style="font-size:17px;font-weight:800;margin-bottom:6px;">How was your experience?</h3>
+            <p style="font-size:13px;color:var(--gray-400);margin-bottom:20px;">Order #ORD-2024-031 · Yesterday at 1:05 PM</p>
+            <div style="text-align:center;margin-bottom:24px;">
+              <div style="font-size:15px;color:var(--gray-600);margin-bottom:10px;font-weight:600;">Overall Rating</div>
+              <div class="stars" style="justify-content:center;font-size:36px;">
+                <span class="star active" onclick="rateStar(this,1)">⭐</span>
+                <span class="star active" onclick="rateStar(this,2)">⭐</span>
+                <span class="star active" onclick="rateStar(this,3)">⭐</span>
+                <span class="star active" onclick="rateStar(this,4)">⭐</span>
+                <span class="star" onclick="rateStar(this,5)">⭐</span>
+              </div>
+              <div style="font-size:13px;color:var(--gray-400);margin-top:8px;">4 out of 5 stars</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:20px;">
+              <span class="chip" style="cursor:pointer;" onclick="toggleChip(this)">🍽️ Good Portion</span>
+              <span class="chip" style="cursor:pointer;background:var(--green-100);color:var(--green-700);" onclick="toggleChip(this)">😋 Tasty!</span>
+              <span class="chip" style="cursor:pointer;" onclick="toggleChip(this)">⚡ Fast Service</span>
+              <span class="chip" style="cursor:pointer;" onclick="toggleChip(this)">💯 Fresh Food</span>
+              <span class="chip" style="cursor:pointer;" onclick="toggleChip(this)">🌡️ Hot & Warm</span>
+              <span class="chip" style="cursor:pointer;" onclick="toggleChip(this)">💰 Good Value</span>
+            </div>
+            <div class="form-group">
+              <label>Additional Comments (optional)</label>
+              <textarea class="feedback-textarea" placeholder="Tell us what you loved or how we can improve…">The Khichuri was really fresh and tasty today! Fish fry could use a bit more spice though.</textarea>
+            </div>
+          </div>
+          <div class="feedback-card">
+            <h3 style="font-size:16px;font-weight:800;margin-bottom:16px;">Rate Individual Items</h3>
+            <div class="feedback-item">
+              <div class="feedback-item-header">
+                <span class="emoji">🍚</span>
+                <div><h4>Khichuri</h4><p>Rice & Curry</p></div>
+              </div>
+              <div class="stars"><span class="star active">⭐</span><span class="star active">⭐</span><span class="star active">⭐</span><span class="star active">⭐</span><span class="star active">⭐</span></div>
+              <textarea class="feedback-textarea" style="min-height:60px;" placeholder="Any specific feedback?">Perfect as usual!</textarea>
+            </div>
+            <div class="feedback-item">
+              <div class="feedback-item-header">
+                <span class="emoji">🐟</span>
+                <div><h4>Fish Fry</h4><p>Snacks</p></div>
+              </div>
+              <div class="stars"><span class="star active">⭐</span><span class="star active">⭐</span><span class="star active">⭐</span><span class="star">⭐</span><span class="star">⭐</span></div>
+              <textarea class="feedback-textarea" style="min-height:60px;" placeholder="Any specific feedback?">Needs a bit more spice.</textarea>
+            </div>
+            <div class="feedback-item">
+              <div class="feedback-item-header">
+                <span class="emoji">☕</span>
+                <div><h4>Milk Tea</h4><p>Drinks</p></div>
+              </div>
+              <div class="stars"><span class="star active">⭐</span><span class="star active">⭐</span><span class="star active">⭐</span><span class="star active">⭐</span><span class="star">⭐</span></div>
+              <textarea class="feedback-textarea" style="min-height:60px;" placeholder="Any specific feedback?"></textarea>
+            </div>
+            <button class="btn btn-primary btn-lg" style="margin-top:18px;" onclick="submitFeedback()">
+              <i class="fa fa-paper-plane"></i> Submit Feedback
+            </button>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <h4 style="font-size:15px;font-weight:800;margin-bottom:16px;">Your Feedback Helps Us 💚</h4>
+            <div style="font-size:13px;color:var(--gray-500);line-height:1.8;">
+              <p>Your ratings directly improve our menu quality. Items with low ratings are reviewed by our chef team within 24 hours.</p>
+              <div class="divider"></div>
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                <div style="width:36px;height:36px;background:var(--green-100);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">📊</div>
+                <div><div style="font-weight:700;color:var(--gray-800);font-size:13px;">24 reviews given</div><div style="font-size:12px;">By you this semester</div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:36px;height:36px;background:var(--orange-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">🏆</div>
+                <div><div style="font-weight:700;color:var(--gray-800);font-size:13px;">Top Reviewer Badge</div><div style="font-size:12px;">1 more review to unlock!</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ITEM DETAIL MODAL -->
+<div class="modal-overlay" id="item-modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <div class="modal-img" id="modal-img-area">
+      <div class="modal-close" onclick="document.getElementById('item-modal').classList.remove('active')"><i class="fa fa-times"></i></div>
+      <span id="modal-emoji" style="font-size:90px;">🍛</span>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+        <div>
+          <h3 id="modal-name">Chicken Biryani</h3>
+          <p class="modal-desc" id="modal-desc">Fragrant basmati rice cooked with tender chicken pieces, aromatic spices, and topped with fried onions.</p>
+        </div>
+        <span class="badge badge-green" style="margin-left:12px;flex-shrink:0;" id="modal-badge">Available</span>
+      </div>
+      <div class="modal-meta">
+        <div class="modal-meta-item"><i class="fa fa-clock"></i> 15–20 min</div>
+        <div class="modal-meta-item"><i class="fa fa-fire"></i> 520 kcal</div>
+        <div class="modal-meta-item"><i class="fa fa-star" style="color:var(--yellow)"></i> 4.7 (142 ratings)</div>
+      </div>
+      <div class="modal-footer">
+        <div>
+          <div style="font-size:11px;color:var(--gray-400);margin-bottom:4px;">Quantity</div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <input class="qty-num" id="qty-num" type="number" value="1" min="1" max="10" readonly/>
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div class="modal-price">৳<span id="modal-total-price">90</span> <span>BDT</span></div>
+          <button class="btn btn-primary" style="margin-top:8px;" onclick="addToCartFromModal()"><i class="fa fa-cart-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+// ─── DATA ───
+const menuItems = [
+  { id:'biryani',   emoji:'🍛', name:'Chicken Biryani',   desc:'Fragrant basmati rice with tender chicken & spices',  price:90,  cat:'rice',    bg:'bg-1', badge:'🔥 Popular',  badgeType:'badge-orange' },
+  { id:'khichuri',  emoji:'🍚', name:'Khichuri',           desc:'Comforting lentil & rice porridge',                  price:55,  cat:'rice',    bg:'bg-3', badge:'✅ Fresh',     badgeType:'badge-green'  },
+  { id:'paratha',   emoji:'🥞', name:'Paratha + Egg',      desc:'Crispy layered paratha served with fried egg',       price:40,  cat:'bread',   bg:'bg-6', badge:null,           badgeType:''             },
+  { id:'roti',      emoji:'🫓', name:'Roti + Dal',         desc:'Soft wheat roti with yellow lentil dal',             price:30,  cat:'bread',   bg:'bg-4', badge:null,           badgeType:''             },
+  { id:'burger',    emoji:'🍔', name:'Chicken Burger',     desc:'Juicy chicken patty in a toasted bun with sauce',    price:85,  cat:'snacks',  bg:'bg-2', badge:'⭐ Best Seller',badgeType:'badge-green'  },
+  { id:'fries',     emoji:'🍟', name:'Chicken Fries',      desc:'Crispy golden fries tossed with spicy seasoning',    price:65,  cat:'snacks',  bg:'bg-6', badge:null,           badgeType:''             },
+  { id:'fishfry',   emoji:'🐟', name:'Fish Fry',           desc:'Deep fried river fish with mustard dip',             price:70,  cat:'snacks',  bg:'bg-4', badge:null,           badgeType:''             },
+  { id:'tea',       emoji:'☕', name:'Milk Tea',            desc:'Sweet and creamy Bengali-style doodh cha',           price:15,  cat:'drinks',  bg:'bg-3', badge:null,           badgeType:''             },
+  { id:'lassi',     emoji:'🥤', name:'Mango Lassi',        desc:'Chilled mango yogurt drink',                        price:45,  cat:'drinks',  bg:'bg-1', badge:'🥭 Seasonal',   badgeType:'badge-yellow' },
+  { id:'borhani',   emoji:'🧉', name:'Borhani',            desc:'Traditional spiced yogurt drink',                   price:25,  cat:'drinks',  bg:'bg-5', badge:null,           badgeType:''             },
+  { id:'mishti',    emoji:'🍮', name:'Mishti Doi',         desc:'Sweet set yogurt — Bengali classic',                 price:35,  cat:'dessert', bg:'bg-1', badge:'🍬 Sweet',     badgeType:'badge-yellow' },
+  { id:'sandesh',   emoji:'🧁', name:'Sandesh',            desc:'Traditional cottage cheese sweet',                  price:25,  cat:'dessert', bg:'bg-2', badge:null,           badgeType:''             },
+];
+
+let cartItems = [
+  { ...menuItems[0], qty: 1 },
+  { ...menuItems[2], qty: 2 },
+  { ...menuItems[9], qty: 1 },
+  { ...menuItems[5], qty: 1 },
+];
+
+let currentFilter = 'all';
+let modalItem = null;
+let trackStep = 2; // 0-indexed
+
+// ─── PAGE NAVIGATION ───
+function gotoPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'page-home' || id === 'page-menu') renderFoodGrid(id);
+  if (id === 'page-cart') renderCart();
+}
+
+function selectRole(el, role) {
+  document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ─── FOOD GRID ───
+function renderFoodGrid(page) {
+  const gridId = page === 'page-menu' ? 'full-food-grid' : 'food-grid';
+  const grid = document.getElementById(gridId);
+  if (!grid) return;
+  const filtered = currentFilter === 'all' ? menuItems : menuItems.filter(i => i.cat === currentFilter);
+  if (page === 'page-menu') {
+    const rc = document.getElementById('result-count');
+    if (rc) rc.textContent = filtered.length;
+  }
+  grid.innerHTML = filtered.map(item => `
+    <div class="food-card" onclick="openItemModal('${item.id}')">
+      <div class="food-card-img ${item.bg}">
+        <span style="font-size:62px;">${item.emoji}</span>
+        ${item.badge ? `<div class="food-card-badge"><span class="badge ${item.badgeType}">${item.badge}</span></div>` : ''}
+      </div>
+      <div class="food-card-body">
+        <h4>${item.name}</h4>
+        <p>${item.desc}</p>
+        <div class="food-card-footer">
+          <div class="food-price">৳${item.price} <span>BDT</span></div>
+          <button class="add-btn" onclick="quickAdd(event,'${item.id}')">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCat(el, cat) {
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  currentFilter = cat;
+  // re-render whichever grid is visible
+  const activePage = document.querySelector('.page.active');
+  if (activePage) renderFoodGrid(activePage.id);
+}
+
+function filterSearch(val) {
+  const activePage = document.querySelector('.page.active');
+  const gridId = activePage && activePage.id === 'page-menu' ? 'full-food-grid' : 'food-grid';
+  const grid = document.getElementById(gridId);
+  if (!grid) return;
+  const filtered = menuItems.filter(i => i.name.toLowerCase().includes(val.toLowerCase()) || i.desc.toLowerCase().includes(val.toLowerCase()));
+  grid.innerHTML = filtered.map(item => `
+    <div class="food-card" onclick="openItemModal('${item.id}')">
+      <div class="food-card-img ${item.bg}"><span style="font-size:62px;">${item.emoji}</span></div>
+      <div class="food-card-body">
+        <h4>${item.name}</h4><p>${item.desc}</p>
+        <div class="food-card-footer">
+          <div class="food-price">৳${item.price}</div>
+          <button class="add-btn" onclick="quickAdd(event,'${item.id}')">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── MODAL ───
+function openItemModal(id) {
+  const item = menuItems.find(i => i.id === id);
+  if (!item) return;
+  modalItem = item;
+  document.getElementById('modal-emoji').textContent = item.emoji;
+  document.getElementById('modal-name').textContent = item.name;
+  document.getElementById('modal-desc').textContent = item.desc;
+  document.getElementById('modal-total-price').textContent = item.price;
+  document.getElementById('qty-num').value = 1;
+  const imgArea = document.getElementById('modal-img-area');
+  imgArea.className = `modal-img ${item.bg}`;
+  document.getElementById('item-modal').classList.add('active');
+}
+
+function closeModal(e) {
+  if (e.target.id === 'item-modal') document.getElementById('item-modal').classList.remove('active');
+}
+
+function changeQty(delta) {
+  const input = document.getElementById('qty-num');
+  let val = parseInt(input.value) + delta;
+  val = Math.max(1, Math.min(10, val));
+  input.value = val;
+  if (modalItem) document.getElementById('modal-total-price').textContent = modalItem.price * val;
+}
+
+function addToCartFromModal() {
+  if (!modalItem) return;
+  const qty = parseInt(document.getElementById('qty-num').value);
+  addToCart(modalItem.id, qty);
+  document.getElementById('item-modal').classList.remove('active');
+  showToast(`${modalItem.emoji} ${modalItem.name} added to cart!`, 'success');
+}
+
+function quickAdd(e, id) {
+  e.stopPropagation();
+  addToCart(id, 1);
+  const item = menuItems.find(i => i.id === id);
+  showToast(`${item.emoji} ${item.name} added to cart!`, 'success');
+}
+
+function addToCart(id, qty) {
+  const existing = cartItems.find(i => i.id === id);
+  if (existing) existing.qty += qty;
+  else { const item = menuItems.find(i => i.id === id); if (item) cartItems.push({ ...item, qty }); }
+  updateCartBadges();
+}
+
+function updateCartBadges() {
+  const total = cartItems.reduce((s, i) => s + i.qty, 0);
+  document.querySelectorAll('.nav-badge').forEach(b => b.textContent = total);
+  document.getElementById('cart-badge-home') && (document.getElementById('cart-badge-home').textContent = total);
+}
+
+// ─── CART ───
+function renderCart() {
+  const list = document.getElementById('cart-items-list');
+  if (!list) return;
+  if (cartItems.length === 0) {
+    list.innerHTML = `<div class="empty-state"><div class="emoji">🛒</div><h3>Your cart is empty</h3><p>Add some delicious items!</p></div>`;
+    return;
+  }
+  list.innerHTML = cartItems.map((item, i) => `
+    <div class="cart-item">
+      <div class="cart-item-emoji">${item.emoji}</div>
+      <div class="cart-item-info">
+        <h4>${item.name}</h4>
+        <p>${item.desc.substring(0,50)}…</p>
+        <div class="item-price">৳${item.price * item.qty}</div>
+      </div>
+      <div class="cart-item-qty">
+        <button class="cart-qty-btn" onclick="updateCartQty(${i},-1)">−</button>
+        <span class="cart-qty-num">${item.qty}</span>
+        <button class="cart-qty-btn" onclick="updateCartQty(${i},1)">+</button>
+      </div>
+      <i class="fa fa-trash cart-item-remove" onclick="removeCartItem(${i})"></i>
+    </div>
+  `).join('');
+  updateCartTotals();
+}
+
+function updateCartQty(i, delta) {
+  cartItems[i].qty = Math.max(1, cartItems[i].qty + delta);
+  renderCart();
+}
+function removeCartItem(i) {
+  cartItems.splice(i, 1);
+  renderCart();
+  updateCartBadges();
+}
+function updateCartTotals() {
+  const sub = cartItems.reduce((s,i) => s + i.price * i.qty, 0);
+  const disc = applyPromoDiscount ? Math.round(sub * 0.2) : 0;
+  document.getElementById('cart-subtotal').textContent = '৳' + sub;
+  document.getElementById('cart-discount').textContent = '-৳' + disc;
+  document.getElementById('cart-total').textContent = '৳' + (sub - disc + 10);
+}
+let applyPromoDiscount = false;
+function applyPromo() {
+  const val = document.getElementById('promo-input').value.trim().toUpperCase();
+  if (val === 'CAMPUS20') { applyPromoDiscount = true; updateCartTotals(); showToast('🎉 Promo applied! 20% off', 'success'); }
+  else showToast('❌ Invalid promo code', 'error');
+}
+
+// ─── PAYMENT ───
+function selectPayment(el) {
+  document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function confirmPayment() {
+  showToast('🔒 Processing payment…', '');
+  setTimeout(() => { gotoPage('page-confirmation'); showToast('✅ Payment successful!', 'success'); }, 1400);
+}
+
+// ─── TRACKING SIMULATION ───
+const stepClasses = ['done','done','active','pending','pending'];
+function simulateNextStep() {
+  if (trackStep >= 4) { showToast('✅ Order already completed!', 'success'); return; }
+  trackStep++;
+  const steps = document.querySelectorAll('#page-tracking .tracking-step');
+  steps.forEach((s,i) => {
+    s.className = 'tracking-step ';
+    if (i < trackStep) s.classList.add('done');
+    else if (i === trackStep) s.classList.add('active');
+    else s.classList.add('pending');
+    // update icon
+    const circle = s.querySelector('.step-circle');
+    if (i < trackStep) circle.innerHTML = '<i class="fa fa-check"></i>';
+    else if (i === trackStep) {
+      const icons = ['🏠','💰','🔥','🍽️','😊'];
+      const fas = ['fa-home','fa-check','fa-fire','fa-bell','fa-smile'];
+      circle.innerHTML = `<i class="fa ${fas[i]}"></i>`;
+    }
+  });
+  const labels = ['Order Placed','Payment Confirmed','Preparing Your Food 🔥','Ready for Pickup 🔔','Picked Up 🎉'];
+  if (trackStep === 3) {
+    document.querySelector('#page-tracking .badge-orange').textContent = '🔔 Ready for Pickup';
+    showToast('🔔 Your food is ready! Come collect it.', 'success');
+  }
+  if (trackStep === 4) {
+    document.querySelector('#page-tracking .badge-orange').textContent = '✅ Completed';
+    document.querySelector('#page-tracking .badge-orange').className = 'badge badge-green';
+    showToast('😊 Enjoy your meal! Please rate us.', 'success');
+  }
+}
+
+// ─── FEEDBACK ───
+function rateStar(el, n) {
+  const stars = el.parentElement.querySelectorAll('.star');
+  stars.forEach((s, i) => s.classList.toggle('active', i < n));
+}
+function toggleChip(el) {
+  const active = el.style.background === 'var(--green-100)';
+  el.style.background = active ? '' : 'var(--green-100)';
+  el.style.color = active ? '' : 'var(--green-700)';
+}
+function submitFeedback() {
+  showToast('⭐ Feedback submitted! Thank you!', 'success');
+  setTimeout(() => gotoPage('page-history'), 1200);
+}
+
+// ─── HISTORY ───
+function toggleHistoryFilter(el) {
+  document.querySelectorAll('.history-filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ─── TOAST ───
+function showToast(msg, type) {
+  const tc = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = msg;
+  tc.appendChild(toast);
+  setTimeout(() => { toast.style.animation = 'toastOut .3s ease forwards'; setTimeout(() => toast.remove(), 300); }, 2600);
+}
+
+// ─── INIT ───
+renderFoodGrid('page-home');
+</script>
+</body>
+</html>

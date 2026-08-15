@@ -1,0 +1,152 @@
+.container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.head{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 5%;
+    padding: 10px;
+    border: 1px solid lightgray;
+}
+.headLeft{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    color: grey;
+    width: 50%;
+}
+.logo{
+    height: 100%;
+    width: 40px;
+    background-color: black;
+}
+.headRight{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+    color: grey;
+    width: 50%;
+    
+}
+.menu{
+    padding: 20px;
+}
+.headRight input{
+    background-color: #0976a7;
+    height: 45px;
+    width: 100px;
+    color: white;
+    border: 1px solid lightgray;
+    border-radius: 2px;
+}
+.body{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 95%;
+}
+.bodyLeft{
+    height: 100%;
+    width: 40%;
+    background-color:#0976a7;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.detail{
+
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+.profile{
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 200px;
+}
+.dp{
+    height: 40px;
+    width: 40px;
+    border-radius: 90px;
+    background-color: white;
+
+}
+.profileDetail{
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    font-weight: bolder;
+}
+.profileDetail span{
+    font-weight: lighter;
+}
+.bodyRight{
+    height: 100%;
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.righHead{
+    font-family: Arial, Helvetica, sans-serif;
+    color:black;
+    font-weight: bolder;
+    font-size: 30px;
+}
+.nonBorder{
+     font-family: Arial, Helvetica, sans-serif;
+    color:rgb(64, 62, 62);
+    font-size: 15px;
+}
+.box{
+    margin-bottom: 10px;
+    margin-top: 10px;
+    padding: 5px;
+    height: 40px;
+    width: 500px;
+    border: 1px solid lightgray;
+    border-radius: 5px;
+}
+
+.boxs{
+    display: grid;
+    grid-template-columns: repeat(2,auto);
+}
+.boxL{
+    height: 40px;
+    width: 250px;
+    border-radius: 5px;
+    border: 1px solid lightgray;
+}
+.boxR{
+    height: 40px;
+    width: 250px;
+    border-radius: 5px;
+    border: 1px solid lightgray;
+}
+.buttons input{
+    height: 40px;
+    width: 500px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+#signIn{
+    background-color: #e90609;
+    border: 1px solid lightgray;
+    border-radius: 5px;
+}
+#one,#two,#three{
+    padding: 10px;
+}

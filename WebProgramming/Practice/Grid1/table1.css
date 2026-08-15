@@ -1,0 +1,26 @@
+.container{
+    display: flex;
+    flex-direction: row;
+    height: 100vh;
+}
+
+.table{
+    display: grid;
+    grid-template-columns: repeat(3,auto);
+    height: 300px;
+    width: 900px;
+       background-image: linear-gradient(to right,rgb(155,0,0,0.35),blue);
+}
+.c1{
+    font: 1em sans-serif;
+    font-size: 15px;
+    text-align: center;
+    border: 1px solid black;
+    padding: 20px;
+    color: rgb(167, 234, 12);
+}
+#a{
+    font-weight: bold;
+    font-size: 40px;
+    color: black;
+}

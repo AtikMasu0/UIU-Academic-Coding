@@ -1,0 +1,119 @@
+.container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.head{
+    display: flex;
+    flex-direction: row;
+    
+    height: 5%;
+    width: 100%;
+    padding: 10px;
+}
+.headL{
+    display: flex;
+    flex-direction: row;
+    width: 30%;
+    padding: 10px;
+
+}
+.headM{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 40%;
+    padding: 10px;
+}
+.headR{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+
+    width: 30%;
+    padding: 10px;
+}
+.r2{
+    height: 20px;
+    width: 20px;
+    padding: 10px;
+    background-color: blue;
+    border-radius: 90px;
+}
+.body{
+    display: flex;
+    flex-direction: column;
+
+    height: 95%;
+    width: 100%;
+    background-color: rgba(216, 216, 214, 0.792);
+}
+.bodyHead{
+    margin-top: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bolder;
+    font-size: 20px;
+}
+.bodyHead span{
+    font-weight: lighter;
+    font-size: 15px;
+}
+.bodyMiddle{
+    display: grid;
+    grid-template-columns: repeat(3,auto);
+    gap: 25px;
+    height: 200px;
+}
+.c1{
+    text-align: center;
+    height: 95%;
+    width: 100%;
+    background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 10px;
+}
+#c2{
+    display: grid;
+    grid-template-rows: repeat(2,auto);
+    gap: 20px;
+    background-color: transparent;
+    border: none;
+}
+.bhitore{
+    background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 10px;
+}
+.bodyBottomHead{
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bolder;
+    font-size: 20px;
+}
+.bodyBottomBottom{
+    display: grid;
+    grid-template-columns: repeat(3,auto);
+}
+.p1{
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    justify-content: space-around;
+    height: 220px;
+    width: 500px;
+    background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 10px;   
+}
+.p1 input{
+    height: 40px;
+    width: 80px;
+    background-color: rgba(0, 255, 255, 0.429);
+    border: 1px solid lightgray;
+    border-radius: 20px;
+    color: aqua;
+}
+progress{
+    accent-color: aqua;
+}

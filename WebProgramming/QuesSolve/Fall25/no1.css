@@ -1,0 +1,129 @@
+.container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin-left: 30px;
+    margin-right: 30px;
+}
+
+.head{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    border: 1px solid lightgray;
+    box-shadow: 5px 5px 1px 1px rgba(223, 216, 216, 0.668);
+    width: 100%;
+    background-color: aliceblue;
+    height: 60px;
+}
+.headLeft{
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bolder;
+    color: #3F46A4;
+    font-size: 30px;
+}
+.headRight{
+    display: flex;
+    flex-direction: row;
+    padding: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.menu{
+    padding: 10px;
+    color: rgb(112, 107, 107);
+}
+.middle{
+    margin-top: 50px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 90%;
+    height: 500px;
+    box-shadow: 1px 1px 5px 7px rgba(223, 216, 216, 0.668);
+}
+.middleLeft{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 60%;
+    height: 100%;
+}
+.middleRight{
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 40%;
+    height: 100%;
+}
+.leftHead{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 40px;
+    color :#3F46A4;
+    font-weight: bolder;
+    margin-bottom: 20px;
+
+}
+.leftSubHead{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    color :#777779d4;
+    font-weight: bolder;
+    text-align: left;
+    
+}
+.detail{
+    margin-bottom: 20px;
+    text-align: left;
+    margin-left: 40px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    color :#777779d4;
+    font-weight: bolder;
+    padding: 20px;
+}
+.leftDown{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 250px;
+    color: #71adec;
+}
+.leftDowns{
+    color: #71adec;
+}
+.greenBox{
+    height: 10px;
+    width: 10px;
+    background-color: #45aa41;
+
+}
+.leftBottom{
+    margin-top: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 250px;
+}
+#learn{
+    background-color: #45aa41;
+    color: azure;
+}
+#watch{
+    border:1px soldi #3F46A4;
+}
+
+.rightHead{
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bolder;
+    font-size: 30px;
+    color: #3F46A4;
+}
+.middleRight{
+
+}
